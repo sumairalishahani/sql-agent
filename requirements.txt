@@ -1,0 +1,33 @@
+# Core Framework
+langgraph
+langchain
+langchain-openai
+langchain-anthropic
+
+# Database
+sqlalchemy
+
+ # Built-in with Python
+
+# Data Processing
+pandas
+numpy
+
+# Visualization
+plotly
+matplotlib
+
+# LLM
+openai
+langchain_groq
+# UI
+streamlit
+
+# Utilities
+python-dotenv
+pydantic
+rich
+
+# Testing
+pytest
+pytest-asyncio
