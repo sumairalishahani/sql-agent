@@ -1,27 +1,9 @@
-"""
-Safety Validator Agent - Ensures queries are safe to execute
-
-WHY CRITICAL:
-- Prevents DROP/DELETE/UPDATE operations
-- Stops SQL injection attempts
-- Validates query syntax
-- Estimates query cost
-"""
-
 from typing import Dict, List, Tuple
 import re
 
 
 class SafetyValidatorAgent:
-    """
-    Validates SQL queries for safety before execution.
     
-    SECURITY LAYERS:
-    1. Keyword blacklist (DROP, DELETE, etc.)
-    2. Syntax validation
-    3. Table/column existence check
-    4. Query complexity analysis
-    """
     
     def __init__(self):
         self.name = "Safety Validator Agent"
@@ -177,7 +159,6 @@ if __name__ == "__main__":
         print(f"Result: {result}")
         print(f"Message: {message}")
         
-        # Verify test expectations
         if is_safe == should_be_safe:
             print(" Test PASSED")
         else:

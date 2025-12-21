@@ -1,27 +1,9 @@
-"""
-Result Interpreter Agent - Explains query results in natural language
-
-WHY NEEDED:
-- Makes data accessible to non-technical users
-- Provides insights beyond raw numbers
-- Adds context to results
-"""
-
 from utils.llm_client import LLMClient
 from typing import List, Tuple, Any, Dict
 import json
 
 
 class ResultInterpreterAgent:
-    """
-    Interprets SQL query results and generates human-readable insights.
-    
-    CAPABILITIES:
-    - Summarize results in plain English
-    - Identify trends and patterns
-    - Generate key insights
-    - Suggest follow-up questions
-    """
     
     def __init__(self):
         self.llm_client = LLMClient(temperature=0.3)  
@@ -36,19 +18,7 @@ class ResultInterpreterAgent:
         results: List[Tuple[Any, ...]],
         execution_time: float
     ) -> Dict[str, Any]:
-        """
-        Interpret query results and generate insights.
         
-        Args:
-            question: Original user question
-            sql_query: SQL query that was executed
-            columns: Column names from results
-            results: Query results
-            execution_time: How long query took
-            
-        Returns:
-            Dictionary with summary, insights, and suggestions
-        """
         print(f"\n🔍 {self.name}: Analyzing results...")
         
         if not results:

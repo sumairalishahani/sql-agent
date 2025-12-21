@@ -13,15 +13,6 @@ import time
 
 
 class QueryExecutor:
-    """
-    Executes SQL queries safely and returns results.
-    
-    SAFETY FEATURES:
-    - Read-only queries only
-    - Timeout protection
-    - Error handling
-    - Query logging
-    """
     
     def __init__(self):
         self.db = DatabaseConnection()
@@ -29,27 +20,17 @@ class QueryExecutor:
         print("✅ Query Executor initialized")
     
     def execute(self, sql_query: str) -> Dict[str, Any]:
-        """
-        Execute SQL query and return results with metadata.
-        
-        Args:
-            sql_query: SQL SELECT query to execute
-            
-        Returns:
-            Dictionary with columns, data, execution time, etc.
-        """
+
         print(f"\n⚡ Executing query...")
         print(f"   SQL: {sql_query}")
         
         start_time = time.time()
         
         try:
-            # Execute query
             columns, results = self.db.execute_query(sql_query)
             
             execution_time = time.time() - start_time
             
-            # Log the query
             self.query_history.append({
                 "query": sql_query,
                 "execution_time": execution_time,
@@ -73,7 +54,6 @@ class QueryExecutor:
         except Exception as e:
             execution_time = time.time() - start_time
             
-            # Log the failed query
             self.query_history.append({
                 "query": sql_query,
                 "execution_time": execution_time,
@@ -107,11 +87,9 @@ class QueryExecutor:
         }
 
 
-# Test the executor
 if __name__ == "__main__":
     executor = QueryExecutor()
     
-    # Test queries
     test_queries = [
         "SELECT * FROM customers LIMIT 5",
         "SELECT COUNT(*) as total FROM orders",
@@ -127,7 +105,6 @@ if __name__ == "__main__":
             for row in result["data"][:3]:
                 print(f"  {row}")
     
-    # Show stats
     print("\n" + "="*60)
     print("QUERY STATISTICS")
     print("="*60)

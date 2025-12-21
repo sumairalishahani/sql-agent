@@ -1,38 +1,14 @@
-"""
-Creates a sample e-commerce database for testing the SQL agent.
-
-WHY: We need realistic data to test SQL generation. This creates:
-- Customers table
-- Products table  
-- Orders table
-- Order items table
-
-This mimics a real business database!
-"""
-
 import sqlite3
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
 def create_sample_database(db_path: str = "data/sample.db"):
-    """
-    Create a sample e-commerce database with realistic data.
-    
-    WHY THIS STRUCTURE:
-    - 4 related tables (tests JOIN queries)
-    - Date ranges (tests time-based queries)
-    - Various data types (tests different SQL operations)
-    """
-    
-    # Ensure data directory exists
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     
-    # Connect to database (creates it if doesn't exist)
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
-    # Drop existing tables (fresh start)
     cursor.execute("DROP TABLE IF EXISTS order_items")
     cursor.execute("DROP TABLE IF EXISTS orders")
     cursor.execute("DROP TABLE IF EXISTS products")
@@ -40,7 +16,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
     
     print(" Creating database schema...")
     
-    # ==================== CUSTOMERS TABLE ====================
     cursor.execute("""
         CREATE TABLE customers (
             customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,7 +27,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         )
     """)
     
-    # ==================== PRODUCTS TABLE ====================
     cursor.execute("""
         CREATE TABLE products (
             product_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -64,7 +38,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         )
     """)
     
-    # ==================== ORDERS TABLE ====================
     cursor.execute("""
         CREATE TABLE orders (
             order_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -76,7 +49,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         )
     """)
     
-    # ==================== ORDER_ITEMS TABLE ====================
     cursor.execute("""
         CREATE TABLE order_items (
             item_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -92,9 +64,7 @@ def create_sample_database(db_path: str = "data/sample.db"):
     print(" Schema created successfully!")
     print("\n Inserting sample data...")
     
-    # ==================== INSERT SAMPLE DATA ====================
     
-    # Sample customers (100 customers)
     countries = ["Pakistan", "Dubai", "Germany", "France", "India", "Australia", "Saudi Arab", "India"]
     first_names = ["Sumair", "Ubaid", "Fida", "saeed", "Virat", "Travis", "Naveed", "Salman"]
     last_names = ["Ali", "Ali", "hussain", "Ahmed", "Kohli", "Head", "Gadhi", "Khan"]
@@ -114,9 +84,7 @@ def create_sample_database(db_path: str = "data/sample.db"):
         customers_data
     )
     
-    # Sample products (50 products)
     products_data = [
-        # Electronics
         ("Laptop Pro 15", "Electronics", 1299.99, 50, "TechCorp"),
         ("Wireless Mouse", "Electronics", 29.99, 200, "TechCorp"),
         ("USB-C Cable", "Electronics", 12.99, 500, "TechCorp"),
@@ -128,7 +96,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         ("Tablet 10inch", "Electronics", 399.99, 70, "TabletInc"),
         ("Smart Watch", "Electronics", 249.99, 90, "WearableTech"),
         
-        # Clothing
         ("T-Shirt Cotton", "Clothing", 19.99, 500, "FashionHub"),
         ("Jeans Slim Fit", "Clothing", 59.99, 300, "DenimCo"),
         ("Hoodie Warm", "Clothing", 49.99, 200, "ComfortWear"),
@@ -138,7 +105,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         ("Socks Pack", "Clothing", 12.99, 800, "BasicWear"),
         ("Cap Baseball", "Clothing", 24.99, 250, "HeadGear"),
         
-        # Home & Garden
         ("Coffee Maker", "Home", 79.99, 80, "HomeTech"),
         ("Blender Pro", "Home", 99.99, 60, "KitchenPro"),
         ("Vacuum Cleaner", "Home", 199.99, 40, "CleanHome"),
@@ -147,13 +113,11 @@ def create_sample_database(db_path: str = "data/sample.db"):
         ("Garden Hose", "Garden", 34.99, 100, "GardenTools"),
         ("Plant Pot Large", "Garden", 24.99, 150, "GreenThumb"),
         
-        # Books
         ("Python Programming Book", "Books", 44.99, 120, "TechBooks"),
         ("Mystery Novel", "Books", 14.99, 200, "ReadMore"),
         ("Cookbook Italian", "Books", 29.99, 80, "CulinaryPress"),
         ("Self-Help Guide", "Books", 19.99, 150, "LifeBooks"),
         
-        # Sports
         ("Yoga Mat Premium", "Sports", 39.99, 180, "FitGear"),
         ("Dumbbell Set", "Sports", 89.99, 70, "StrengthCo"),
         ("Running Shoes", "Sports", 119.99, 100, "RunFast"),
@@ -166,19 +130,16 @@ def create_sample_database(db_path: str = "data/sample.db"):
         products_data
     )
     
-    # Sample orders (500 orders)
     print("   Generating 500 orders...")
     orders_data = []
     order_items_data = []
     
     for i in range(500):
         customer_id = random.randint(1, 100)
-        # Orders over past year
         days_ago = random.randint(1, 365)
         order_date = (datetime.now() - timedelta(days=days_ago)).strftime('%Y-%m-%d')
         status = random.choice(["Completed", "Completed", "Completed", "Pending", "Shipped"])
         
-        # Each order has 1-5 items
         num_items = random.randint(1, 5)
         total_amount = 0
         
@@ -188,7 +149,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
             product_id = random.randint(1, len(products_data))
             quantity = random.randint(1, 3)
             
-            # Get product price (from products_data list)
             price = products_data[product_id - 1][2]
             total_amount += price * quantity
             
@@ -206,7 +166,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
         order_items_data
     )
     
-    # Update customer total_spent
     print("   Calculating customer totals...")
     cursor.execute("""
         UPDATE customers
@@ -219,7 +178,6 @@ def create_sample_database(db_path: str = "data/sample.db"):
     
     conn.commit()
     
-    # Print statistics
     print("\n Database created successfully!")
     print(f"\n Database Statistics:")
     print(f"   📍 Location: {db_path}")
@@ -255,14 +213,12 @@ def get_database_schema(db_path: str = "data/sample.db") -> dict:
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
-    # Get all tables
     cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
     tables = [row[0] for row in cursor.fetchall()]
     
     schema = {}
     
     for table in tables:
-        # Get columns for each table
         cursor.execute(f"PRAGMA table_info({table})")
         columns = cursor.fetchall()
         
@@ -278,7 +234,6 @@ def get_database_schema(db_path: str = "data/sample.db") -> dict:
             ]
         }
         
-        # Get sample row
         cursor.execute(f"SELECT * FROM {table} LIMIT 1")
         sample = cursor.fetchone()
         if sample:
@@ -290,10 +245,8 @@ def get_database_schema(db_path: str = "data/sample.db") -> dict:
 
 
 if __name__ == "__main__":
-    # Create the database
     db_path = create_sample_database()
     
-    # Show schema
     print("\n" + "="*60)
     print(" DATABASE SCHEMA")
     print("="*60)

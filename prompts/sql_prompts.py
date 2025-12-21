@@ -35,11 +35,7 @@ Remember: Return ONLY the SQL query, nothing else.
 
 
 def format_schema_for_prompt(schema: dict) -> str:
-    """
-    Format database schema in a way that's easy for LLM to understand.
     
-    WHY: LLMs work better with clear, structured information.
-    """
     schema_text = []
     
     for table_name, table_info in schema.items():

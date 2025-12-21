@@ -1,12 +1,3 @@
-"""
-LLM Client - Handles all communication with OpenAI/Anthropic
-
-WHY: Centralized LLM access makes it easy to:
-- Switch between providers
-- Add error handling
-- Track token usage
-- Implement retries
-"""
 
 from typing import Optional, List, Dict
 from langchain_openai import ChatOpenAI
@@ -18,13 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class LLMClient:
-    """
-    Universal LLM client that works with both Groq and OpenAI.
     
-    WHY TEMPERATURE=0:
-    For SQL generation, we want deterministic output.
-    Same question should always generate same SQL.
-    """
     
     def __init__(
         self,
@@ -73,16 +58,7 @@ class LLMClient:
         prompt: str,
         system_message: Optional[str] = None
     ) -> str:
-        """
-        Generate a response from the LLM.
         
-        Args:
-            prompt: The user's question/request
-            system_message: Instructions for how the LLM should behave
-            
-        Returns:
-            LLM's response as string
-        """
         messages = []
         
         if system_message:

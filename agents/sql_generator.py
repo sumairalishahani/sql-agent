@@ -1,9 +1,3 @@
-"""
-SQL Generator Agent - Converts natural language to SQL queries.
-
-This is the BRAIN of MY SQL agent!
-"""
-
 from utils.llm_client import LLMClient
 from prompts.sql_prompts import (
     SQL_GENERATOR_SYSTEM_PROMPT,
@@ -15,16 +9,6 @@ import re
 
 
 class SQLGeneratorAgent:
-    """
-    Generates SQL queries from natural language questions.
-    
-    HOW IT WORKS:
-    1. Takes user's question
-    2. Takes database schema
-    3. Asks LLM to generate SQL
-    4. Cleans up the response
-    5. Returns executable SQL
-    """
     
     def __init__(self):
         self.llm_client = LLMClient()
@@ -36,16 +20,7 @@ class SQLGeneratorAgent:
         question: str,
         schema: Dict[str, Any]
     ) -> str:
-        """
-        Generate SQL query from natural language question.
         
-        Args:
-            question: User's question in plain English
-            schema: Database schema dictionary
-            
-        Returns:
-            SQL query string
-        """
         print(f"\n🔍 {self.name}: Analyzing question...")
         print(f"   Question: '{question}'")
         
@@ -74,12 +49,7 @@ class SQLGeneratorAgent:
             raise
     
     def _clean_sql_response(self, response: str) -> str:
-        """
-        Clean up LLM response to extract pure SQL.
         
-        WHY: Sometimes LLMs add extra text or markdown.
-        We need just the SQL query.
-        """
         if "```sql" in response:
             response = response.split("```sql")[1].split("```")[0]
         elif "```" in response:
@@ -94,11 +64,7 @@ class SQLGeneratorAgent:
         return response
     
     def explain_query(self, sql_query: str) -> str:
-        """
-        Generate human-readable explanation of what the SQL does.
         
-        WHY: Helps users understand what data they're getting.
-        """
         prompt = f"""Explain what this SQL query does in simple terms:
 
 {sql_query}
