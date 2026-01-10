@@ -25,7 +25,7 @@ An AI-powered multi-agent system that converts natural language questions into S
 
 ## 🏗️ Architecture
 
-![SQL Agent Architecture](C:/Users/shaha/Downloads/workflow.png)
+![SQL Agent Architecture](workflow.png)
 
 
 🚀 Quick Start
@@ -100,7 +100,7 @@ schema = get_database_schema("your_database.db")
 
 💡 Technical Stack
 
-Agents & LLMs: LangGraph + Groq/OpenAI
+Agents & LLMs: langchain + Groq/OpenAI
 
 Database: SQLite
 

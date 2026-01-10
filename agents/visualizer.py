@@ -1,12 +1,3 @@
-"""
-Visualization Agent - Creates charts from query results
-
-WHY VISUALIZATIONS:
-- Easier to understand patterns
-- More engaging than tables
-- Professional presentation
-"""
-
 import plotly.graph_objects as go
 import plotly.express as px
 from typing import List, Tuple, Any, Optional
@@ -45,7 +36,6 @@ class VisualizationAgent:
         
         print(f"   Chart type: {chart_type}")
         
-        # Create appropriate chart
         if chart_type == "bar":
             fig = self._create_bar_chart(df)
         elif chart_type == "line":

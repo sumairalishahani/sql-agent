@@ -7,7 +7,6 @@ langchain-anthropic
 # Database
 sqlalchemy
 
- # Built-in with Python
 
 # Data Processing
 pandas

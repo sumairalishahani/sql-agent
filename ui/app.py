@@ -87,7 +87,6 @@ def main():
         except Exception as e:
             st.error(f"Error loading database info: {str(e)}")
     
-    # Main area
     try:
         agent = get_agent()
     except Exception as e:

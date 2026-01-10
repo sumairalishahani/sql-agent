@@ -13,7 +13,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Debug: Print paths
 print(f"Current directory: {os.getcwd()}")
 print(f"Database path from env: {os.getenv('DATABASE_PATH')}")
 print(f"Database exists: {os.path.exists(os.getenv('DATABASE_PATH', 'data/sample.db'))}")
@@ -36,11 +35,9 @@ class SQLAgent:
         print("🚀 INITIALIZING SQL AGENT")
         print("="*60)
         
-        # Load database schema
         self.schema = get_database_schema()
         print(f"\n📊 Database schema loaded: {len(self.schema)} tables")
         
-        # Initialize all agents
         self.sql_generator = SQLGeneratorAgent()
         self.safety_validator = SafetyValidatorAgent()
         self.query_executor = QueryExecutor()
@@ -151,11 +148,9 @@ class SQLAgent:
             return result
 
 
-# Test the complete agent
 if __name__ == "__main__":
     agent = SQLAgent()
     
-    # Test questions
     test_questions = [
         "Who are the top 5 customers by total spending?",
         "How many products do we have in each category?",

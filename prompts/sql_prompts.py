@@ -46,7 +46,6 @@ def format_schema_for_prompt(schema: dict) -> str:
             pk = " (PRIMARY KEY)" if col["primary_key"] else ""
             schema_text.append(f"  - {col['name']}: {col['type']}{pk}")
         
-        # Add sample row if available
         if "sample_row" in table_info:
             schema_text.append(f"Sample row: {table_info['sample_row']}")
     
